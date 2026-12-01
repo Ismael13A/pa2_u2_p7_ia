@@ -35,20 +35,42 @@ public class Main implements QuarkusApplication {
         pedido.setFecha(LocalDateTime.now());
         pedido.setProducto("Laptop");
 
+        this.pedidoService.guardar(pedido);
+
         Optional<Pedido> pedidoByNumberNamed = this.pedidoService.buscarPorNumeroNamed("PDD-001");
         if(pedidoByNumberNamed.isPresent()){
-            System.out.println("Pedido encotnrado");
+            System.out.println("Pedido encontrado (Named)");
 
         }else{
-            System.out.println("Pedido no encotnrado");
+            System.out.println("Pedido no encontrado");
         }
 
          Optional<Pedido> pedidoByProductoNamed = this.pedidoService.buscarPorProductoNamed("Laptop");
         if(pedidoByProductoNamed.isPresent()){
-            System.out.println("Pedido encotnrado");
+            System.out.println("Pedido encontrado (Named)");
 
         }else{
-            System.out.println("Pedido no encotnrado");
+            System.out.println("Pedido no encontrado");
+        }
+
+
+
+
+
+        Optional<Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PDD-001");
+        if(pedidoByNumberNamedNative.isPresent()){
+            System.out.println("Pedido encontrado numero (Named Native): "+pedidoByNumberNamedNative.get());
+
+        }else{
+            System.out.println("Pedido no encontrado");
+        }
+
+         Optional<Pedido> pedidoByProductoNamedNative = this.pedidoService.buscarPorProductoNamedNative("Laptop");
+        if(pedidoByProductoNamedNative.isPresent()){
+            System.out.println("Pedido encontrado producto (Named Native): " + pedidoByProductoNamedNative.get());
+
+        }else{
+            System.out.println("Pedido no encontrado");
         }
     
         return 0;
