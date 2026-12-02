@@ -10,6 +10,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
  
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
@@ -122,6 +126,37 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         return Optional.ofNullable(pedido);
 
     }
+
+    @Override
+    public Optional<Pedido> readByNumberCriteria(String numeroParametro) {
+       //1. Creamos la clases que va ha construir la consulta
+       CriteriaBuilder miBuilder= this.entityManager.getCriteriaBuilder();
+
+       //2.Definimos que me va ha responder la consulta
+       CriteriaQuery<Pedido> miQuery = miBuilder.createQuery(Pedido.class);
+    
+        //3. Definimos la tabla a la que vamos a consultar
+        Root<Pedido> entidad =miQuery.from(Pedido.class);
+
+        
+        //4.Definimos las condiciones de la consulta
+        //Cada condicion es un predicado y se puede concatenar con and() u or()
+        Predicate condicion = miBuilder.equal(entidad.get("numero"),numeroParametro);
+    
+        //5. Definimos el SELECT de la consulta
+        miQuery.select(entidad).where(condicion);
+
+        //6.Ejecucion de consulta
+        TypedQuery<Pedido> query = this.entityManager.createQuery(miQuery);
+
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()){ 
+        pedido = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(pedido);
+    }
+
+  
    
  
  

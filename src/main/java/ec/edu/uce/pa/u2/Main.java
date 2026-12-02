@@ -72,7 +72,19 @@ public class Main implements QuarkusApplication {
         }else{
             System.out.println("Pedido no encontrado");
         }
-    
+
+        
+         Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("PDD-001");
+        if(pedidoByNumberCriteria.isPresent()){
+            System.out.println("Pedido encontrado numero (Criteria): " + pedidoByNumberCriteria.get());
+
+        }else{
+            System.out.println("Pedido no encontrado");
+        }
+        
+
+
+
         return 0;
  
     }
