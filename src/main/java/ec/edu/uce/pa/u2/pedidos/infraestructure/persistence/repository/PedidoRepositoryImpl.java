@@ -1,5 +1,6 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 import java.lang.classfile.ClassFile.Option;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -154,6 +155,37 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         pedido = query.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo) {
+        CriteriaBuilder miBuilder= this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pedido> miQuery = miBuilder.createQuery(Pedido.class);
+        Root<Pedido> entidad =miQuery.from(Pedido.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+        //numero igual numero
+        if (numero !=null){
+        Predicate condicionNumero = miBuilder.equal(entidad.get("numero"),numero);
+        condiciones.add(condicionNumero);
+        }
+        //preducto like %producto%
+        if (producto !=null){
+        Predicate condicionProducto =miBuilder.like(entidad.get("producto"), "%"+ producto+ "%");
+        condiciones.add(condicionProducto);
+        }
+        //precio>=precioMinimo
+        if (precioMinimo !=null){
+        Predicate condicionPrecio = miBuilder.greaterThanOrEqualTo(entidad.get("precio"), precioMinimo);
+        condiciones.add(condicionPrecio);
+        }
+        //SELECT de la conusulta
+        miQuery.select(entidad).where(condiciones);
+
+        TypedQuery<Pedido> query = this.entityManager.createQuery(miQuery);
+
+        return query.getResultList();
+
     }
 
   

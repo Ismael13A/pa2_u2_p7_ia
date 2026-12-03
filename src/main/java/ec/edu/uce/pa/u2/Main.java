@@ -82,6 +82,35 @@ public class Main implements QuarkusApplication {
             System.out.println("Pedido no encontrado");
         }
         
+        List<Pedido> pedidosFiltrados = this.pedidoService.buscarTodosFiltros("PDD-001", "Laptop", 500.0);
+        if(!pedidosFiltrados.isEmpty()){
+            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
+        }else {
+            System.out.println("No se encontraron pedidos con los filtros especificados");
+        }  
+
+         List<Pedido> pedidosFiltrados1 = this.pedidoService.buscarTodosFiltros(null, null, null);
+        if(!pedidosFiltrados1.isEmpty()){
+            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
+        }else {
+            System.out.println("No se encontraron pedidos con los filtros especificados");
+        } 
+
+         List<Pedido> pedidosFiltrados2 = this.pedidoService.buscarTodosFiltros("PDD-001", null, null);
+        if(!pedidosFiltrados2.isEmpty()){
+            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
+        }else {
+            System.out.println("No se encontraron pedidos con los filtros especificados");
+        }
+
+          List<Pedido> pedidosFiltrados3 = this.pedidoService.buscarTodosFiltros("PDD-001", "Laptop", null);
+        if(!pedidosFiltrados3.isEmpty()){
+            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
+        }else {
+            System.out.println("No se encontraron pedidos con los filtros especificados");
+        }
+
+
 
 
 
