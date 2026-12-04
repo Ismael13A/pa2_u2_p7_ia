@@ -1,15 +1,23 @@
 package ec.edu.uce.pa.u2.pedidos.domain.model;
 
+import jakarta.inject.Named;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity 
 @Table (name = "equipos")
+
+@NamedQueries ({
+    @NamedQuery(name = "Equipo.buscarPorNombre", query = "SELECT e FROM Equipo e WHERE e.nombreEquipo = :nombre"),
+    @NamedQuery(name = "Equipo.buscarPorCiudad", query = "SELECT e FROM Equipo e WHERE e.ciudad = :ciudad")
+})
 public class Equipo {
 
     @Id 

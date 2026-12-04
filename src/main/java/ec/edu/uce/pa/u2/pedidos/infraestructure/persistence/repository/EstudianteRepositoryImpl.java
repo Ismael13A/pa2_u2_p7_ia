@@ -1,10 +1,13 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Estudiante;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class EstudianteRepositoryImpl implements EstudianteRepository {
@@ -31,6 +34,28 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public void delete(Integer id) {
         Estudiante estudiante = this.read(id);
         this.entityManager.remove(estudiante);
+    }
+
+    @Override
+    public Optional<Estudiante> readByNombreNamed(String nombre) {
+        TypedQuery<Estudiante> query = this.entityManager.createNamedQuery("Estudiante.buscarPorNombre", Estudiante.class);
+        query.setParameter("nombre", nombre);
+        Estudiante estudiante = null;
+        if (!query.getResultList().isEmpty()){
+            estudiante = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(estudiante);
+    }
+
+    @Override
+    public Optional<Estudiante> readByCarreraNamed(String carrera) {
+        TypedQuery<Estudiante> query = this.entityManager.createNamedQuery("Estudiante.buscarPorCarrera", Estudiante.class);
+        query.setParameter("carrera", carrera);
+        Estudiante estudiante = null;
+        if (!query.getResultList().isEmpty()){
+            estudiante = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(estudiante);
     }
 
 }

@@ -1,10 +1,13 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Jugador;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.JugadorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class JugadorRepositoryImpl implements JugadorRepository{
@@ -32,6 +35,26 @@ public class JugadorRepositoryImpl implements JugadorRepository{
       this.entityManager.remove(jugador);
     }
 
-    
+    @Override
+    public Optional<Jugador> readByNombreNamed(String nombre) {
+        TypedQuery<Jugador> query = this.entityManager.createNamedQuery("Jugador.buscarPorNombre", Jugador.class);
+        query.setParameter("nombre", nombre);
+        Jugador jugador = null;
+        if (!query.getResultList().isEmpty()){
+            jugador = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(jugador);
+    }
+
+    @Override
+    public Optional<Jugador> readByPosicionNamed(String posicion) {
+        TypedQuery<Jugador> query = this.entityManager.createNamedQuery("Jugador.buscarPorPosicion", Jugador.class);
+        query.setParameter("posicion", posicion);
+        Jugador jugador = null;
+        if (!query.getResultList().isEmpty()){
+            jugador = query.getResultList().get(0);
+        }
+        return Optional.ofNullable(jugador);
+    }
 
 }

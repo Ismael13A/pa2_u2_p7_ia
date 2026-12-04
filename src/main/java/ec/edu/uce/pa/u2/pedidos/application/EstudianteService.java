@@ -1,4 +1,6 @@
 package ec.edu.uce.pa.u2.pedidos.application;
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Estudiante;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,6 +27,12 @@ public class EstudianteService {
 
     public void eliminar (Integer id) {
         this.estudianteRepository.delete(id);
+    }
+    public Optional <Estudiante> buscarPorNombreNamed (String nombre){
+        return this.estudianteRepository.readByNombreNamed(nombre);
+    }
+    public Optional <Estudiante> buscarPorCarreraNamed (String carrera){
+        return this.estudianteRepository.readByCarreraNamed(carrera);
     }
 
 }

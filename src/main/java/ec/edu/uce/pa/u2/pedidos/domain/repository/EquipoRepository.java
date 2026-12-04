@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.domain.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Equipo;
 
 public interface EquipoRepository {
@@ -11,5 +13,8 @@ public interface EquipoRepository {
     public void update (Equipo equipo);
     //Delete
     public void delete (Integer id);
+
+    public Optional <Equipo> readByNombreNamed (String nombre );
+    public Optional <Equipo> readByCiudadNamed (String ciudad );
 
 }
