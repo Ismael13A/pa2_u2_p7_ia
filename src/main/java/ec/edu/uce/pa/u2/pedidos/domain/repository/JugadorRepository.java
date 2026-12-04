@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.domain.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Jugador;
 
 public interface JugadorRepository {
@@ -11,5 +13,7 @@ public interface JugadorRepository {
     public void update (Jugador jugador);
     //Delete
     public void delete (Integer id);
+
+    public Optional<Jugador> readByApellidoNative(String apellido);
 
 }

@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Jugador;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.JugadorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -30,6 +32,15 @@ public class JugadorRepositoryImpl implements JugadorRepository{
     public void delete(Integer id) {
           Jugador jugador = this.read(id); 
       this.entityManager.remove(jugador);
+    }
+
+    @Override
+    public Optional<Jugador> readByApellidoNative(String apellido) {
+    
+        var myQuery = this.entityManager.createNativeQuery("SELECT * FROM jugadores j WHERE j.jug_apellido = :apellido", Jugador.class);
+        myQuery.setParameter("apellido", apellido);
+        return Optional.ofNullable((Jugador)myQuery.getSingleResult());
+    
     }
 
     

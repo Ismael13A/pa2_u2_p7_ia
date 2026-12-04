@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.application;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Dispositivo;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.DispositivoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -28,6 +30,8 @@ public class DispositivoService {
     public void eliminar (Integer id) {
         this.dispositivoRepository.delete(id);
     }
-
+    public Optional<Dispositivo> buscarPorModeloNative(String modelo) {
+        return this.dispositivoRepository.readByModeloNative(modelo);
+    }
 
 }

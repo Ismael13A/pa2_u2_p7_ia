@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Equipo;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.EquipoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -32,4 +34,15 @@ public class EquipoRepositoryImpl implements EquipoRepository {
         this.entityManager.remove(equipo);
      }
 
-}
+	 @Override
+	 public Optional<Equipo> readByNombreNative(String nombre) {
+         var myQuery = this.entityManager.createNativeQuery("SELECT * FROM equipos e WHERE e.equ_nombre = :nombre", Equipo.class);
+         myQuery.setParameter("nombre", nombre);
+   
+         return Optional.ofNullable((Equipo) myQuery.getSingleResult());
+      }
+   
+   }
+     
+
+

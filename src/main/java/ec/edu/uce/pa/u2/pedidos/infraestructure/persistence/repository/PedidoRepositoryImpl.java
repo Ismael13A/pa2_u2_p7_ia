@@ -59,6 +59,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
  
         return query.getResultList();
     }
+    
     @Override
     public Optional<Pedido> readByNumberNative(String numero) {
         Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos p WHERE p.pedd_numero = :numero", Pedido.class);
@@ -66,6 +67,7 @@ public class PedidoRepositoryImpl implements PedidoRepository {
  
         return Optional.ofNullable((Pedido) myQuery.getSingleResult());
     }
+
     @Override
     public List<Pedido> readAllNative() {
         List<Pedido> myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos p", Pedido.class).getResultList();

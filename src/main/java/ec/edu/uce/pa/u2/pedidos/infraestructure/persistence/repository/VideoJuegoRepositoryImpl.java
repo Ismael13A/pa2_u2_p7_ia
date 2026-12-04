@@ -1,6 +1,8 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.VideoJuego;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.VideoJuegoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -33,5 +35,13 @@ public class VideoJuegoRepositoryImpl implements VideoJuegoRepository {
       this.entityManager.remove(videojeugo);
   
      }
+
+    @Override
+    public Optional<VideoJuego> readByNombreNative(String nombre) {
+        var myQuery = this.entityManager.createNativeQuery("SELECT * FROM videojuegos v WHERE v.vid_nombre = :nombre", VideoJuego.class);
+        myQuery.setParameter("nombre", nombre);
+        return Optional.ofNullable((VideoJuego)myQuery.getSingleResult());
+  
+    }
 
 }

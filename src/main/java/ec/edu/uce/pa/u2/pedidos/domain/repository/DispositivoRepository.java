@@ -1,5 +1,5 @@
 package ec.edu.uce.pa.u2.pedidos.domain.repository;
-
+import java.util.Optional;
 import ec.edu.uce.pa.u2.pedidos.domain.model.Dispositivo;
 
 public interface DispositivoRepository {
@@ -12,6 +12,8 @@ public interface DispositivoRepository {
     public void update (Dispositivo dispositivo);
     //Delete
     public void delete (Integer id);
+
+    public Optional<Dispositivo> readByModeloNative(String modelo);
 
 
 

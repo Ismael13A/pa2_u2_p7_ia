@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Estudiante;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -31,6 +33,13 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public void delete(Integer id) {
         Estudiante estudiante = this.read(id);
         this.entityManager.remove(estudiante);
+    }
+
+    @Override
+    public Optional<Estudiante> readByApellidoNative(String apellido) {
+     var myQuery = this.entityManager.createNativeQuery("SELECT * FROM estudiantes e WHERE e.est_apellido = :apellido", Estudiante.class);
+            myQuery.setParameter("apellido", apellido);
+        return Optional.ofNullable((Estudiante)myQuery.getSingleResult());
     }
 
 }
