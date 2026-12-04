@@ -1,6 +1,8 @@
 package ec.edu.uce.pa.u2.pedidos.application;
 
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.VideoJuego;
 
 import ec.edu.uce.pa.u2.pedidos.domain.repository.VideoJuegoRepository;
@@ -30,5 +32,10 @@ public class VideoJuegoService {
     public void eliminar (Integer id) {
         this.videoJuegoRepository.delete(id);
     }
-
+    public Optional <VideoJuego> buscarPorNombreNamedNative (String nombre){
+        return this.videoJuegoRepository.readByNombreNamedNative(nombre);
+    }
+    public Optional <VideoJuego> buscarPorGeneroNamedNative (String genero){
+        return this.videoJuegoRepository.readByGeneroNamedNative(genero);
+    }
 }

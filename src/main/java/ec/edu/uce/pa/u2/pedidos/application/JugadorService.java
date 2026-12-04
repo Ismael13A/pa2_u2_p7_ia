@@ -1,5 +1,7 @@
 package ec.edu.uce.pa.u2.pedidos.application;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Jugador;
 
 import ec.edu.uce.pa.u2.pedidos.domain.repository.JugadorRepository;
@@ -31,4 +33,10 @@ public class JugadorService {
         this.jugadorRepository.delete(id);
     }
 
+    public Optional <Jugador> buscarPorNombreNamedNative (String nombre){
+        return this.jugadorRepository.readByNombreNamedNative(nombre);
+    }
+    public Optional <Jugador> buscarPorEquipoNamedNative (String equipo){
+        return this.jugadorRepository.readByEquipoNamedNative(equipo);
+    }
 }

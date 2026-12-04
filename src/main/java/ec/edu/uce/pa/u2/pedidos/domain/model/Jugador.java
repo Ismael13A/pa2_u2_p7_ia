@@ -5,11 +5,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity 
 @Table (name = "jugadores")
+@NamedNativeQueries ({
+    @NamedNativeQuery(name = "Jugador.buscarPorNombreNamedNative", query = "SELECT * FROM jugadores j WHERE j.jug_nombre = :nombre", resultClass = Jugador.class),
+    @NamedNativeQuery(name = "Jugador.buscarPorPosicionNamedNative", query = "SELECT * FROM jugadores j WHERE j.jug_posicion = :posicion", resultClass = Jugador.class)
+})
 public class Jugador {
 
     @Id 

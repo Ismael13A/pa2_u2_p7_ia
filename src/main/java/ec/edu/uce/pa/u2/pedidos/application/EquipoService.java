@@ -1,6 +1,8 @@
 package ec.edu.uce.pa.u2.pedidos.application;
 
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Equipo;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.EquipoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -31,4 +33,10 @@ public class EquipoService {
         this.equipoRepository.delete(id);
     }
 
+    public Optional <Equipo> buscarPorNombreNamedNative (String nombre){
+        return this.equipoRepository.readByNombreNamedNative(nombre);
+    }
+    public Optional <Equipo> buscarPorCiudadNamedNative (String ciudad){
+        return this.equipoRepository.readByCiudadNamedNative(ciudad);
+    }
 }
