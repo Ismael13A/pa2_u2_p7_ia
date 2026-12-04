@@ -1,11 +1,14 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.VideoJuego;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.VideoJuegoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 @ApplicationScoped 
 public class VideoJuegoRepositoryImpl implements VideoJuegoRepository {
         @Inject 
@@ -33,5 +36,12 @@ public class VideoJuegoRepositoryImpl implements VideoJuegoRepository {
       this.entityManager.remove(videojeugo);
   
      }
+
+    @Override
+    public Optional<VideoJuego> readByNombre(String nombre) {
+        TypedQuery<VideoJuego> query = this.entityManager.createQuery("SELECT v FROM VideoJuego v WHERE v.nombre= :nombreVariable", VideoJuego.class);
+        query.setParameter("nombreVariable", nombre);
+        return Optional.ofNullable(query.getSingleResult());
+    }
 
 }

@@ -12,12 +12,12 @@ public interface PedidoRepository {
     public void create (Pedido pedido);
     //Read por id
     public Optional <Pedido> read (Integer id);
-
-    public Optional <Pedido> readByNumber (String numero );
-    
-    public List <Pedido> readAll ();
     //Update
     public void update (Pedido pedido);
     //Delete
     public void delete (Integer id);
+
+    public Optional <Pedido> readByNumber (String numero );
+    
+    public List <Pedido> readAll ();
 }

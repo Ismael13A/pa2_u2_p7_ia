@@ -1,10 +1,13 @@
 package ec.edu.uce.pa.u2.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ec.edu.uce.pa.u2.pedidos.domain.model.Estudiante;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped 
 public class EstudianteRepositoryImpl implements EstudianteRepository {
@@ -31,6 +34,13 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     public void delete(Integer id) {
         Estudiante estudiante = this.read(id);
         this.entityManager.remove(estudiante);
+    }
+
+    @Override
+    public Optional<Estudiante> readByApellido(String apellido) {
+        TypedQuery<Estudiante> query = this.entityManager.createQuery("SELECT e FROM Estudiante e WHERE e.apellido= :apellidoVariable", Estudiante.class);
+        query.setParameter("apellidoVariable", apellido);
+        return Optional.ofNullable(query.getSingleResult());
     }
 
 }
