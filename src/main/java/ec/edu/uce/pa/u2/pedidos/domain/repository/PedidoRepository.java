@@ -13,6 +13,10 @@ public interface PedidoRepository {
     public void create(Pedido pedido);
     //Read
     public Optional<Pedido> read(Integer id);
+    //Update
+    public void update(Pedido pedido);
+    //Delete
+    public void delete(Integer id);
  
     public Optional<Pedido> readByNumber(String numero);
  
@@ -34,11 +38,6 @@ public interface PedidoRepository {
     public List<Pedido> readAllNative();
 
     public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
-   
-    //Update
-    public void update(Pedido pedido);
-    //Delete
-    public void delete(Integer id);
  
 }
  

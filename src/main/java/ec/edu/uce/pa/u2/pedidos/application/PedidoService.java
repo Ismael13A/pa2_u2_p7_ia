@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import ec.edu.uce.pa.u2.pedidos.domain.model.Pedido;
 import ec.edu.uce.pa.u2.pedidos.domain.repository.PedidoRepository;
+import ec.edu.uce.pa.u2.pedidos.infraestructure.interceptor.MedirTiempo;
 
 import java.util.List;
 
@@ -22,31 +23,57 @@ public class PedidoService {
     public void guardar(Pedido pedido) {
         this.pedidoRepository.create(pedido);
     }
+
+    public void actualizar(Pedido pedido) {
+        this.pedidoRepository.update(pedido);
+    }
+ 
+    public void eliminar(Integer id) {
+        this.pedidoRepository.delete(id);
+    }
+    @MedirTiempo
+    public List<Pedido> buscarTodos() {
+        return this.pedidoRepository.readAll();
+    }
+
+
  
     public Optional<Pedido> buscarPorId(Integer id) {
         return this.pedidoRepository.read(id);
     }
- 
     public Optional<Pedido> buscarPorNumero(String numero) {
         return this.pedidoRepository.readByNumber(numero);
     }
- 
+
+
+    @MedirTiempo
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.pedidoRepository.readByNumberNative(numero);
     }
+       public List<Pedido> buscarTodosNative() {
+        return this.pedidoRepository.readAllNative();
+    }
+ 
 
+    @MedirTiempo
     public Optional<Pedido> buscarPorNumeroNamed(String numero){
         return this.pedidoRepository.readByNumberNamed(numero);
     }
     public Optional <Pedido> buscarPorProductoNamed (String producto){
         return this.pedidoRepository.readByProductNamed(producto);
     }
+
+
+
         public Optional<Pedido> buscarPorNumeroNamedNative(String numero){
         return this.pedidoRepository.readByNumberNamedNative(numero);
     }
     public Optional <Pedido> buscarPorProductoNamedNative (String producto){
         return this.pedidoRepository.readByProductNamedNative(producto);
     }
+
+
+
 
       public Optional<Pedido> buscarPorNumeroCriteria(String numero){
         return this.pedidoRepository.readByNumberCriteria(numero);
@@ -56,21 +83,7 @@ public class PedidoService {
         return this.pedidoRepository.readAllFiltros(numero, producto, precioMinimo);
     }
 
-    public List<Pedido> buscarTodos() {
-        return this.pedidoRepository.readAll();
-    }
  
-    public List<Pedido> buscarTodosNative() {
-        return this.pedidoRepository.readAllNative();
-    }
- 
-    public void actualizar(Pedido pedido) {
-        this.pedidoRepository.update(pedido);
-    }
- 
-    public void eliminar(Integer id) {
-        this.pedidoRepository.delete(id);
-    }
  
    
 }

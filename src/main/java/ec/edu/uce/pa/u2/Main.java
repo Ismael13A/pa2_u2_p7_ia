@@ -29,89 +29,52 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
         
+        /*
         Pedido pedido = new Pedido();
         pedido.setNumero("PDD-001");
         pedido.setPrecio(800.0);
         pedido.setFecha(LocalDateTime.now());
         pedido.setProducto("Laptop");
-
         this.pedidoService.guardar(pedido);
 
         Optional<Pedido> pedidoByNumberNamed = this.pedidoService.buscarPorNumeroNamed("PDD-001");
-        if(pedidoByNumberNamed.isPresent()){
-            System.out.println("Pedido encontrado (Named)");
+        pedidoByNumberNamed.isPresent();
 
-        }else{
-            System.out.println("Pedido no encontrado");
-        }
-
-         Optional<Pedido> pedidoByProductoNamed = this.pedidoService.buscarPorProductoNamed("Laptop");
-        if(pedidoByProductoNamed.isPresent()){
-            System.out.println("Pedido encontrado (Named)");
-
-        }else{
-            System.out.println("Pedido no encontrado");
-        }
-
-
-
-
+        Optional<Pedido> pedidoByProductoNamed = this.pedidoService.buscarPorProductoNamed("Laptop");
+        pedidoByProductoNamed.isPresent();
 
         Optional<Pedido> pedidoByNumberNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PDD-001");
-        if(pedidoByNumberNamedNative.isPresent()){
-            System.out.println("Pedido encontrado numero (Named Native): "+pedidoByNumberNamedNative.get());
+        pedidoByNumberNamedNative.isPresent();
+        
 
-        }else{
-            System.out.println("Pedido no encontrado");
-        }
-
-         Optional<Pedido> pedidoByProductoNamedNative = this.pedidoService.buscarPorProductoNamedNative("Laptop");
-        if(pedidoByProductoNamedNative.isPresent()){
-            System.out.println("Pedido encontrado producto (Named Native): " + pedidoByProductoNamedNative.get());
-
-        }else{
-            System.out.println("Pedido no encontrado");
-        }
+        Optional<Pedido> pedidoByProductoNamedNative = this.pedidoService.buscarPorProductoNamedNative("Laptop");
+        pedidoByProductoNamedNative.isPresent();
 
         
-         Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("PDD-001");
-        if(pedidoByNumberCriteria.isPresent()){
-            System.out.println("Pedido encontrado numero (Criteria): " + pedidoByNumberCriteria.get());
+        Optional<Pedido> pedidoByNumberCriteria = this.pedidoService.buscarPorNumeroCriteria("PDD-001");
+        pedidoByNumberCriteria.isPresent();
 
-        }else{
-            System.out.println("Pedido no encontrado");
-        }
-        
         List<Pedido> pedidosFiltrados = this.pedidoService.buscarTodosFiltros("PDD-001", "Laptop", 500.0);
-        if(!pedidosFiltrados.isEmpty()){
-            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
-        }else {
-            System.out.println("No se encontraron pedidos con los filtros especificados");
-        }  
+        pedidosFiltrados.forEach(System.out::println);
 
-         List<Pedido> pedidosFiltrados1 = this.pedidoService.buscarTodosFiltros(null, null, null);
-        if(!pedidosFiltrados1.isEmpty()){
-            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
-        }else {
-            System.out.println("No se encontraron pedidos con los filtros especificados");
-        } 
+        List<Pedido> pedidosFiltrados1 = this.pedidoService.buscarTodosFiltros(null, null, null);
+        pedidosFiltrados1.forEach(System.out::println);
 
-         List<Pedido> pedidosFiltrados2 = this.pedidoService.buscarTodosFiltros("PDD-001", null, null);
-        if(!pedidosFiltrados2.isEmpty()){
-            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
-        }else {
-            System.out.println("No se encontraron pedidos con los filtros especificados");
-        }
+        List<Pedido> pedidosFiltrados2 = this.pedidoService.buscarTodosFiltros("PDD-001", null, null);
+        pedidosFiltrados2.forEach(System.out::println);
 
-          List<Pedido> pedidosFiltrados3 = this.pedidoService.buscarTodosFiltros("PDD-001", "Laptop", null);
-        if(!pedidosFiltrados3.isEmpty()){
-            System.out.println("Pedidos encontrados con filtros: " + pedidosFiltrados);     
-        }else {
-            System.out.println("No se encontraron pedidos con los filtros especificados");
-        }
+        List<Pedido> pedidosFiltrados3 = this.pedidoService.buscarTodosFiltros("PDD-001", "Laptop", null);
+        pedidosFiltrados3.forEach(System.out::println);
+        */
 
+        Optional<Pedido> pedido = this.pedidoService.buscarPorNumeroNative("PDD-001");
+        pedido.ifPresent(System.out::println);
 
+        Optional<Pedido> pedido2 = this.pedidoService.buscarPorNumeroNamed("PDD-001");
+        pedido2.ifPresent(System.out::println);
 
+        List<Pedido> pedido3 = this.pedidoService.buscarTodos();
+        pedido3.forEach(System.out::println);
 
 
         return 0;
